@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>System Resource Monitor</title>
+    <script>
+        async function fetchStats() {
+            const res = await fetch('/api/stats');
+            const data = await res.json();
+            document.getElementById('cpu').innerText = data.cpu_percent + '%';
+            document.getElementById('memory').innerText = data.memory.percent + '%';
+            document.getElementById('disk').innerText = data.disk.percent + '%';
+            document.getElementById('boot').innerText = data.boot_time;
+            document.getElementById('platform').innerText = data.platform;
+        }
+        setInterval(fetchStats, 2000);
+        window.onload = fetchStats;
+    </script>
+</head>
+<body>
+    <h1>System Resource Monitoring Tool</h1>
+    <p><strong>CPU Usage:</strong> <span id="cpu"></span></p>
+    <p><strong>Memory Usage:</strong> <span id="memory"></span></p>
+    <p><strong>Disk Usage:</strong> <span id="disk"></span></p>
+    <p><strong>Boot Time:</strong> <span id="boot"></span></p>
+    <p><strong>Platform:</strong> <span id="platform"></span></p>
+</body>
+</html>
